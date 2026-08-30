@@ -5,19 +5,20 @@ import os
 import videoInfoReader
 
 # 清洗文件名
-def fix_name(name: str):
+def fix_name(name: str) -> str:
     invalid = r'\/:*?"<>|'
     for char in invalid:
         name = name.replace(char, '-')
     return name
 
-def write_dir_info(allVideoInfo: dict):
+def write_dir_info(allVideoInfo: dict) -> None:
     with open("Lx_bilibili_video_info", "w", encoding="utf-8") as f:
         for i, j in allVideoInfo.items():
-            info = f"{i},{fix_name(j)}\n"
+            # info = f"{i}/Lx~,!Delimiter!,~Lx/{fix_name(j)}\n"
+            info = f"{i}\t{fix_name(j)}\n"
             f.write(info)
             
-def id_to_name(allVideoInfo: dict):
+def id_to_name(allVideoInfo: dict) -> None:
     for i, j in allVideoInfo.items():
         j = fix_name(j)
         
@@ -31,7 +32,7 @@ def id_to_name(allVideoInfo: dict):
     with open("Lx_to_title", "w", encoding="utf-8") as f:
         f.write("")
             
-def name_to_id():
+def name_to_id() -> None:
     allText = ""
     with open("Lx_bilibili_video_info", "r", encoding="utf-8") as f:
         allText = f.read()
@@ -46,7 +47,8 @@ def name_to_id():
         if not i:
             break
         
-        row = i.split(",")
+        # row = i.split("/Lx~,!Delimiter!,~Lx/")
+        row = i.split("\t")
         id = row[0]
         name = row[1]        
         dirDict[id] = name
@@ -62,7 +64,7 @@ def name_to_id():
         
     os.remove("Lx_to_title")
         
-def main():
+def main() -> None:
     allVideoInfo = videoInfoReader.main()
     
     choInp = ""
@@ -78,7 +80,6 @@ def main():
     while True:
         try:
             cho = int(input(choInp))
-            
             if 1 > cho > 2:
                 continue
                 
@@ -100,3 +101,4 @@ def main():
             
 if __name__ == "__main__":
     main()
+    
